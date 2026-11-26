@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="coach_carta">#1A1C1F</color>
+    <color name="coach_fondo">#0E0F11</color>
+    <color name="coach_tenue">#26292D</color>
+    <color name="coach_inchiostro">#F2F3F5</color>
+    <color name="coach_grigio">#A6ACB5</color>
+    <color name="coach_linea">#2E3136</color>
+    <color name="coach_foro">#73A6ACB5</color>
+    <color name="coach_nota">#FFA347</color>
+</resources>

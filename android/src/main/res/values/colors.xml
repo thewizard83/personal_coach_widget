@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Palette "Pettorale di gara" (DESIGN.md dell'app): chiaro qui, scuro in values-night. -->
+<resources>
+    <color name="coach_carta">#FFFFFF</color>
+    <color name="coach_fondo">#ECEDEF</color>
+    <color name="coach_tenue">#F3F4F5</color>
+    <color name="coach_inchiostro">#111214</color>
+    <color name="coach_grigio">#545A63</color>
+    <color name="coach_linea">#DADCE0</color>
+    <color name="coach_foro">#73545A63</color>
+    <color name="coach_rosso">#E63323</color>
+    <color name="coach_nuoto">#1E5BFF</color>
+    <color name="coach_obiettivo">#FF7A00</color>
+    <color name="coach_test">#7B3FE4</color>
+    <color name="coach_facile">#1F9D55</color>
+    <color name="coach_nota">#B34A00</color>
+</resources>

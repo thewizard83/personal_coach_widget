@@ -1,152 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Widget "Pettorale di gara" (DESIGN.md dell'app): la prossima seduta stampata
+  come un pettorale. Fascia nel colore del tipo di seduta, quattro fori da
+  spilla, il numero grande (minuti) in Barlow Condensed, sotto l'avanzamento
+  del piano. Colori da @color/coach_* (chiaro e scuro).
+  I widget non caricano i font @font: fascia, numero e piede in Barlow
+  Condensed sono bitmap bianche disegnate da CoachWidgetProvider e tinte qui
+  con android:tint, così seguono il tema chiaro/scuro del sistema.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/coach_radice"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/coach_sfondo"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:background="@drawable/coach_sfondo">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/coach_settimana"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:text="Settimana 1/22"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/coach_streak"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🔥 0"
-            android:textColor="#FFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/coach_fase"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:text="Fase 1 · Base"
-        android:textColor="#E6FFFFFF"
-        android:textSize="12sp" />
-
-    <ProgressBar
-        android:id="@+id/coach_barra"
-        style="@android:style/Widget.ProgressBar.Horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="6dp"
-        android:layout_marginTop="6dp"
-        android:max="100"
-        android:progress="5"
-        android:progressDrawable="@drawable/coach_progresso" />
-
-    <TextView
-        android:id="@+id/coach_statistiche"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:text="✓ 0 fatte · ✕ 0 saltate · 0% del piano"
-        android:textColor="#E6FFFFFF"
-        android:textSize="11sp" />
-
-    <LinearLayout
-        android:id="@+id/coach_card"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1"
-        android:background="@drawable/coach_card"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="10dp">
-
-        <ImageView
-            android:id="@+id/coach_icona"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:contentDescription="Tipo di seduta"
-            android:src="@drawable/coach_tipo_corsa" />
-
+        <!-- Fascia: tipo · giorno, ora a destra -->
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:id="@+id/coach_fascia"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:background="@drawable/coach_fascia_vuoto"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
 
-            <TextView
+            <ImageView
                 android:id="@+id/coach_etichetta"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:text="PROSSIMA · CORSA"
-                android:textColor="#2EAD6B"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="20dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitStart"
+                android:tint="#FFFFFF" />
 
-            <TextView
-                android:id="@+id/coach_titolo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:text="Apri l'app per caricare il piano"
-                android:textColor="#0F172A"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+            <ImageView
+                android:id="@+id/coach_ora"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitStart"
+                android:tint="#FFFFFF"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/coach_quando"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:text=""
-                android:textColor="#475569"
-                android:textSize="12sp" />
+        <!-- Corpo: numero grande + titolo e dettagli -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="20dp">
 
-            <TextView
-                android:id="@+id/coach_riassunto"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxLines="2"
-                android:ellipsize="end"
-                android:text=""
-                android:textColor="#64748B"
-                android:textSize="11sp" />
+                android:gravity="bottom"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/coach_nota"
-                android:layout_width="match_parent"
+                <ImageView
+                android:id="@+id/coach_numero"
+                android:layout_width="wrap_content"
+                android:layout_height="62dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitStart"
+                android:tint="@color/coach_inchiostro" />
+
+                <ImageView
+                android:id="@+id/coach_unita"
+                android:layout_width="wrap_content"
+                android:layout_height="19dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitStart"
+                android:tint="@color/coach_grigio"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="7dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:background="@drawable/coach_chip"
-                android:maxLines="2"
-                android:ellipsize="end"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:text=""
-                android:textColor="#1F6FEB"
-                android:textSize="10sp"
-                android:visibility="gone" />
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/coach_titolo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:lineSpacingMultiplier="1.05"
+                    android:maxLines="2"
+                    android:text="Apri l'app per caricare il piano"
+                    android:textColor="@color/coach_inchiostro"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/coach_quando"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="2"
+                    android:text=""
+                    android:textColor="@color/coach_grigio"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/coach_nota"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="@color/coach_nota"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Piede: avanzamento del piano -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="28dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="28dp"
+            android:paddingBottom="10dp">
+
+            <ProgressBar
+                android:id="@+id/coach_barra"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/coach_progresso" />
+
+            <ImageView
+                android:id="@+id/coach_settimana"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="fitStart"
+                android:tint="@color/coach_grigio"
+                android:layout_marginStart="10dp" />
         </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+
+    <!-- I quattro fori da spilla -->
+    <ImageView
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="42dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/coach_foro" />
+
+    <ImageView
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="42dp"
+        android:layout_marginEnd="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/coach_foro" />
+
+    <ImageView
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/coach_foro" />
+
+    <ImageView
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/coach_foro" />
+</FrameLayout>

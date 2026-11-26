@@ -8,6 +8,6 @@
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/coach_widget"
-    android:previewLayout="@layout/coach_widget"
+    android:previewImage="@drawable/coach_widget_anteprima"
     android:description="@string/coach_widget_descrizione"
     android:widgetCategory="home_screen" />
